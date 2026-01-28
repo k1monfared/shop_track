@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  actual-server:
+    image: actualbudget/actual-server:latest
+    ports:
+      - "5006:5006"
+    volumes:
+      - actual-data:/data
+    restart: unless-stopped
+
+  receipt-ocr-server:
+    build: ./receipt-ocr-server
+    ports:
+      - "8000:8000"
+    environment:
+      - ACTUAL_SERVER_URL=http://actual-server:5006
+      - OCR_ENGINE=paddleocr
+      - LLM_PROVIDER=ollama/llama3.2  # or claude-3-5-sonnet
+      - STORAGE_PATH=/app/receipts
+      - DATABASE_URL=postgresql://receipts:receipts@postgres:5432/receipts
+    volumes:
+      - receipts:/app/receipts
+      - ./receipt-ocr-server:/app
+    depends_on:
+      - actual-server
+      - postgres
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=receipts
+      - POSTGRES_USER=receipts
+      - POSTGRES_PASSWORD=receipts
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  actual-data:
+  receipts:
+  postgres-data:

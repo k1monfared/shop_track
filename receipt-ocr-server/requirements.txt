@@ -1,0 +1,34 @@
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# OCR
+paddleocr==2.7.3
+paddlepaddle==2.6.0
+opencv-python-headless==4.9.0.80
+pillow==10.2.0
+
+# LLM
+litellm==1.21.0
+
+# Matching
+dedupe==2.0.23
+rapidfuzz==3.6.1
+
+# Database
+sqlalchemy==2.0.25
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# Storage
+boto3==1.34.34  # For S3 support
+
+# Actual Budget API
+actual-py==0.1.0
+
+# Utilities
+python-dateutil==2.8.2
+python-dotenv==1.0.0
+httpx==0.26.0
