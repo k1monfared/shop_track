@@ -44,7 +44,7 @@ This system consists of three tiers:
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/k1monfared/shop_track.git
 cd shop_track
 ```
 
@@ -194,7 +194,7 @@ MIT License - See [LICENSE](LICENSE) file
 
 ## Support
 
-- Issues: https://github.com/yourusername/shop_track/issues
+- Issues: https://github.com/k1monfared/shop_track/issues
 - Documentation: [docs/](docs/)
 
 ## Acknowledgments
